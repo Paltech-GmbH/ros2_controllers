@@ -45,14 +45,14 @@ using ControllerReferenceMsg =
 // name constants for state interfaces
 using ackermann_steering_controller::STATE_STEER_LEFT_WHEEL;
 using ackermann_steering_controller::STATE_STEER_RIGHT_WHEEL;
-using ackermann_steering_controller::STATE_TRACTION_LEFT_WHEEL;
-using ackermann_steering_controller::STATE_TRACTION_RIGHT_WHEEL;
+using ackermann_steering_controller::STATE_TRACTION_LEFT_WHEEL_FRONT;
+using ackermann_steering_controller::STATE_TRACTION_RIGHT_WHEEL_FRONT;  // modify by Tomas
 
 // name constants for command interfaces
 using ackermann_steering_controller::CMD_STEER_LEFT_WHEEL;
 using ackermann_steering_controller::CMD_STEER_RIGHT_WHEEL;
-using ackermann_steering_controller::CMD_TRACTION_LEFT_WHEEL;
-using ackermann_steering_controller::CMD_TRACTION_RIGHT_WHEEL;
+using ackermann_steering_controller::CMD_TRACTION_LEFT_WHEEL_FRONT;   // Mdofy by Tomas
+using ackermann_steering_controller::CMD_TRACTION_RIGHT_WHEEL_FRONT;  // modify by Tomas
 
 namespace
 {
@@ -154,13 +154,13 @@ protected:
     command_itfs_.emplace_back(
       std::make_shared<hardware_interface::CommandInterface>(
         traction_joints_names_[0], traction_interface_name_));
-    std::ignore = command_itfs_.back()->set_value(joint_command_values_[CMD_TRACTION_RIGHT_WHEEL]);
+    std::ignore = command_itfs_.back()->set_value(joint_command_values_[CMD_TRACTION_RIGHT_WHEEL_FRONT]);
     command_ifs.emplace_back(command_itfs_.back(), nullptr);
 
     command_itfs_.emplace_back(
       std::make_shared<hardware_interface::CommandInterface>(
         traction_joints_names_[1], steering_interface_name_));
-    std::ignore = command_itfs_.back()->set_value(joint_command_values_[CMD_TRACTION_LEFT_WHEEL]);
+    std::ignore = command_itfs_.back()->set_value(joint_command_values_[CMD_TRACTION_LEFT_WHEEL_FRONT]);
     command_ifs.emplace_back(command_itfs_.back(), nullptr);
 
     command_itfs_.emplace_back(
@@ -182,13 +182,13 @@ protected:
     state_itfs_.emplace_back(
       std::make_shared<hardware_interface::StateInterface>(
         traction_joints_names_[0], traction_interface_name_));
-    std::ignore = state_itfs_.back()->set_value(joint_state_values_[STATE_TRACTION_RIGHT_WHEEL]);
+    std::ignore = state_itfs_.back()->set_value(joint_state_values_[STATE_TRACTION_RIGHT_WHEEL_FRONT]);
     state_ifs.emplace_back(state_itfs_.back(), nullptr);
 
     state_itfs_.emplace_back(
       std::make_shared<hardware_interface::StateInterface>(
         traction_joints_names_[1], traction_interface_name_));
-    std::ignore = state_itfs_.back()->set_value(joint_state_values_[STATE_TRACTION_LEFT_WHEEL]);
+    std::ignore = state_itfs_.back()->set_value(joint_state_values_[STATE_TRACTION_LEFT_WHEEL_FRONT]);
     state_ifs.emplace_back(state_itfs_.back(), nullptr);
 
     state_itfs_.emplace_back(
