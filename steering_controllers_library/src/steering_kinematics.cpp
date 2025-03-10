@@ -229,10 +229,6 @@ double SteeringKinematics::convert_twist_to_steering_angle(double v_bx, double o
 {
   // phi can be nan if both v_bx and omega_bz are zero
   const auto phi = std::atan(omega_bz * wheel_base_ / v_bx);
-  if (config_type_ == ACKERMANN_REAR_CONFIG)
-  {
-    phi = -phi;
-  }
   return std::isfinite(phi) ? phi : 0.0;
 }
 
@@ -353,16 +349,14 @@ std::tuple<std::vector<double>, std::vector<double>> SteeringKinematics::get_com
     else
     {
       // Adjust turning radius based on front axle reference
-      const double turning_radius = abs(wheelbase_ / std::tan(phi_IK));
+      const double turning_radius = wheelbase_ / std::tan(phi_IK);
       // Adjust wheel speeds based on rear track width
       const double Wr_front = Ws * (turning_radius + wheel_track_ * 0.5) / turning_radius;
       const double Wl_front = Ws * (turning_radius - wheel_track_ * 0.5) / turning_radius;
       const double Wr_rear =
-        Ws * sqrt(std::pow((turning_radius + wheel_track_ * 0.5), 2) + std::pow(wheelbase_, 2)) /
-        turning_radius;
+        Ws * (turning_radius + wheel_track_ * 0.5) / turning_radius * std::cos(phi_IK);
       const double Wl_rear =
-        Ws * sqrt(std::pow((turning_radius - wheel_track_ * 0.5), 2) + std::pow(wheelbase_, 2)) /
-        turning_radius;
+        Ws * (turning_radius - wheel_track_ * 0.5) / turning_radius * std::cos(phi_IK);
 
       traction_commands = {Wr_front, Wl_front, Wr_rear, Wl_rear};
 
@@ -372,11 +366,11 @@ std::tuple<std::vector<double>, std::vector<double>> SteeringKinematics::get_com
 
       // Apply steering angles to the rear wheels instead
       const double alpha_r =
-        std::atan2(numerator, denominator_first_member + denominator_second_member);
+        -std::atan2(numerator, denominator_first_member + denominator_second_member);
       const double alpha_l =
-        std::atan2(numerator, denominator_first_member - denominator_second_member);
+        -std::atan2(numerator, denominator_first_member - denominator_second_member);
 
-      steering_commands = {alpha_l, alpha_r};  // Rear wheels now steer
+      steering_commands = {alpha_r, alpha_l};  // Rear wheels now steer
     }
     return std::make_tuple(traction_commands, steering_commands);
   }
