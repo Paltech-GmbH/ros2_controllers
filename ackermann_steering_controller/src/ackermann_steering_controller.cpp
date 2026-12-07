@@ -70,8 +70,8 @@ bool AckermannSteeringController::update_odometry(const rclcpp::Duration & perio
     //   state_interfaces_[STATE_TRACTION_RIGHT_WHEEL].get_value();
     // const double traction_left_wheel_value =
     //   state_interfaces_[STATE_TRACTION_LEFT_WHEEL].get_value();
-    const double steering_right_position = state_interfaces_[STATE_STEER_RIGHT_WHEEL].get_value();
-    const double steering_left_position = state_interfaces_[STATE_STEER_LEFT_WHEEL].get_value();
+    const double steering_right_position = -state_interfaces_[STATE_STEER_RIGHT_WHEEL].get_value();
+    const double steering_left_position = -state_interfaces_[STATE_STEER_LEFT_WHEEL].get_value();
     if (
       std::isfinite(traction_front_right_wheel_value) &&
       std::isfinite(traction_front_left_wheel_value) && std::isfinite(steering_right_position) &&
