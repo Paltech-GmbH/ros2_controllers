@@ -176,7 +176,7 @@ bool SteeringOdometry::update_from_velocity(
 
   double linear_velocity = get_linear_velocity_double_traction_axle(
     right_traction_wheel_vel, left_traction_wheel_vel, steer_pos_);
-  const double angular_velocity = steer_pos_ * linear_velocity / wheelbase_;  // Modified by Tomas
+  const double angular_velocity = std::tan(steer_pos_) * linear_velocity / wheelbase_;  // Modified by Tomas
 
   return update_odometry(linear_velocity, angular_velocity, dt);
 }
