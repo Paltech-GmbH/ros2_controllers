@@ -144,8 +144,8 @@ bool AckermannSteeringController::update_odometry(const rclcpp::Duration & perio
 
     const double traction_front_right_wheel_value = traction_front_right_wheel_value_op.value();
     const double traction_front_left_wheel_value = traction_front_left_wheel_value_op.value();
-    const double steering_right_position = steering_right_position_op.value();
-    const double steering_left_position = steering_left_position_op.value();
+    const double steering_right_position = -steering_right_position_op.value();
+    const double steering_left_position = -steering_left_position_op.value();
 
     if (
       std::isfinite(traction_front_right_wheel_value) &&
