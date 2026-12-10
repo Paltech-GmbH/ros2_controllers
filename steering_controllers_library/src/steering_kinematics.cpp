@@ -351,11 +351,11 @@ std::tuple<std::vector<double>, std::vector<double>> SteeringKinematics::get_com
       // Rear steering: the ICR lies on the line through the FRONT (rigid) axle,
       // at lateral distance turning_radius from the centreline. Each wheel's
       // speed is proportional to its own distance from that point.
-      const double turning_radius = wheelbase_ / std::tan(phi_IK);
+      const double turning_radius = wheel_base_ / std::tan(phi_IK);
 
       // Lateral offset of each side from the ICR, signed like turning_radius.
-      const double lat_r = turning_radius + wheel_track_ * 0.5;
-      const double lat_l = turning_radius - wheel_track_ * 0.5;
+      const double lat_r = turning_radius + wheel_track_traction_ * 0.5;
+      const double lat_l = turning_radius - wheel_track_traction_ * 0.5;
 
       // Front wheels sit ON the ICR line, so their radius is the offset itself.
       const double Wr_front = Ws * lat_r / turning_radius;
@@ -369,15 +369,15 @@ std::tuple<std::vector<double>, std::vector<double>> SteeringKinematics::get_com
       // copysign keeps the sign convention the front wheels already use, so
       // this stays correct when turning_radius is negative on the other lock.
       const double Wr_rear =
-        Ws * std::copysign(std::hypot(lat_r, wheelbase_), lat_r) / turning_radius;
+        Ws * std::copysign(std::hypot(lat_r, wheel_base_), lat_r) / turning_radius;
       const double Wl_rear =
-        Ws * std::copysign(std::hypot(lat_l, wheelbase_), lat_l) / turning_radius;
+        Ws * std::copysign(std::hypot(lat_l, wheel_base_), lat_l) / turning_radius;
 
       traction_commands = {Wr_front, Wl_front, Wr_rear, Wl_rear};
 
-      const double numerator = 2 * wheelbase_ * std::sin(phi);
-      const double denominator_first_member = 2 * wheelbase_ * std::cos(phi);
-      const double denominator_second_member = wheel_track_ * std::sin(phi);
+      const double numerator = 2 * wheel_base_ * std::sin(phi);
+      const double denominator_first_member = 2 * wheel_base_ * std::cos(phi);
+      const double denominator_second_member = wheel_track_steering_ * std::sin(phi);
 
       // Apply steering angles to the rear wheels instead
       const double alpha_r =
